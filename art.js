@@ -43,7 +43,7 @@ window.RIK_SPRITES={"pc-retro":[305,312],"pc-pink":[271,315],"lamp-gold":[187,25
    if(r.plant==='p1')o+=bottom('plant-pot',647,620,102);
    if(r.plant==='p2')o+=img('plant-vine',1065,337,107);
    const bed=map[r.bed]||'bed-basic';let bw=bed==='bed-royal'?455:434;
-   o+=(bed==='bed-royal'?flip(100,bw,bottom(bed,100,858,bw)):bottom(bed,100,858,bw));
+   o+=bottom(bed,100,858,bw);
    if(r.console!=='g0'||r.game!=='a0'){
      o+=bottom('desk-basic',466,733,117);
      if(r.console==='g1')o+=bottom('console',479,659,85);
@@ -53,9 +53,9 @@ window.RIK_SPRITES={"pc-retro":[305,312],"pc-pink":[271,315],"lamp-gold":[187,25
    // Workstation faces the right wall; mirror the whole tabletop as one unit.
    let workstation='';
    workstation+=bottom(desk,742,deskY,deskW);
-   if(r.computer!=='m0'&&map[r.computer]){const n=map[r.computer],cw=n==='pc-black'?149:n==='pc-tablet'?121:145;workstation+=bottom(n,845,627,cw)}
-   if(r.lamp!=='l0'&&map[r.lamp])workstation+=bottom(map[r.lamp],1000,593,r.lamp==='l1'?57:43);
-   if(r.deskdecor==='j1')workstation+=bottom('books-tea',773,655,91);
+   if(r.computer!=='m0'&&map[r.computer]){const n=map[r.computer],cw=n==='pc-black'?149:n==='pc-tablet'?121:145;workstation+=bottom(n,845,608,cw)}
+   if(r.lamp!=='l0'&&map[r.lamp])workstation+=bottom(map[r.lamp],1000,548,r.lamp==='l1'?75:60);
+   if(r.deskdecor==='j1')workstation+=bottom('books-tea',773,635,91);
    o+=flip(742,deskW,workstation);
    const chair=map[r.chair]||'chair-wood',chairW=chair==='chair-green'?167:chair==='chair-pink'?153:147;
    o+=flip(687,chairW,bottom(chair,687,855,chairW));
