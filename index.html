@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#84282d">
+  <title>РиК для души</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top"><div class="brand"><span class="paw">✿</span> РиК <i>для души</i></div><button class="icon" id="settings" aria-label="Настройки">⚙</button></header>
+    <main id="screen" aria-live="polite"><section class="card"><h1>Привет! ♡</h1><p>Загружаем твой уютный уголок…</p></section></main>
+    <nav class="nav" aria-label="Основное меню">
+      <button data-tab="home" class="active"><span>⌂</span>Главная</button>
+      <button data-tab="room"><span>♧</span>Комната</button>
+      <button data-tab="audio"><span>♫</span>Аудио</button>
+      <button data-tab="library"><span>✎</span>Читать</button>
+      <button data-tab="games"><span>✦</span>Игры</button>
+    </nav>
+    <div id="notice" role="status" class="notice" hidden></div>
+  </div>
+  <dialog id="modal"><div id="modal-content"></div><button class="btn secondary" id="close-modal">Закрыть</button></dialog>
+</body>
+</html>
