@@ -20,8 +20,6 @@ window.RIK_SPRITES={"pc-retro":[305,312],"pc-pink":[271,315],"lamp-gold":[187,25
      const top=r.hat==='h4'?hy+hh*.42:hy,ph=r.hat==='h4'?hh*.18:hh*.49;
      a+='<defs><clipPath id="'+clip+'"><rect x="'+(bx-1)+'" y="'+top+'" width="'+(hw+2)+'" height="'+ph+'"/></clipPath></defs>'+img(hat,bx,hy,hw,hh,'clip-path="url(#'+clip+')"');
    }
-   if(r.hat==='h2')a+='<g fill="#d68eab" stroke="#714454" stroke-width="1.5"><path d="M23 55Q13 13 59 8Q105 9 100 55" fill="none" stroke="#d68eab" stroke-width="5"/><rect x="19" y="45" width="10" height="22" rx="4"/><rect x="93" y="45" width="10" height="22" rx="4"/></g>';
-   if(r.hat==='h3')a+='<path d="M35 22L31 2 49 13 60 1 75 13 90 3 86 22Z" fill="#d9b456" stroke="#7f5a32" stroke-width="2"/>';
    const motion=animate?'cat-pixel pose-'+pose:'';let hint='';if(pose==='sleep')hint='<text x="98" y="30" font-size="15" fill="#96515d" class="cat-signal">z z</text>';if(pose==='read'&&base!=='cat-read')hint='<text x="109" y="62" font-size="17" class="cat-signal">📖</text>';if(pose==='happy')hint='<text x="100" y="21" font-size="19" fill="#b74764" class="cat-signal">♥</text>';return '<g class="'+motion+'">'+a+hint+'</g>';
  }
  function catSvg(r,pose='idle',animate=false){return '<svg viewBox="0 0 128 135" role="img" aria-label="Котик РиК">'+catGroup(r,pose,animate)+'</svg>'}
@@ -39,15 +37,15 @@ window.RIK_SPRITES={"pc-retro":[305,312],"pc-pink":[271,315],"lamp-gold":[187,25
    if(r.picture==='q1')o+=img('picture-floral',415,215,96);
    if(r.shelf==='s2')o+=img('shelf-books',475,246,160);
    if(r.rug!=='r0'&&map[r.rug])o+=bottom(map[r.rug],450,925,344);
-   if(r.shelf==='s1')o+=bottom('shelf-cabinet',476,621,153);
+   if(r.shelf==='s1')o+=bottom('shelf-cabinet',430,560,153);
    if(r.plant==='p1')o+=bottom('plant-pot',647,620,102);
    if(r.plant==='p2')o+=img('plant-vine',1065,337,107);
    const bed=map[r.bed]||'bed-basic';let bw=bed==='bed-royal'?455:434;
    o+=bottom(bed,100,858,bw);
    if(r.console!=='g0'||r.game!=='a0'){
-     o+=bottom('desk-basic',466,733,117);
-     if(r.console==='g1')o+=bottom('console',479,659,85);
-     if(r.game==='a1')o+=bottom('game-case',548,657,32);
+     o+=bottom('desk-basic',530,750,167);
+     if(r.console==='g1')o+=bottom('console',545,655,100);
+     if(r.game==='a1')o+=bottom('game-case',650,628,32);
    }
    const desk=map[r.desk]||'desk-basic',deskW=355,deskY=793;
    // Workstation faces the right wall; mirror the whole tabletop as one unit.
@@ -55,7 +53,7 @@ window.RIK_SPRITES={"pc-retro":[305,312],"pc-pink":[271,315],"lamp-gold":[187,25
    workstation+=bottom(desk,742,deskY,deskW);
    if(r.computer!=='m0'&&map[r.computer]){const n=map[r.computer],cw=n==='pc-black'?149:n==='pc-tablet'?121:145;workstation+=bottom(n,845,608,cw)}
    if(r.lamp!=='l0'&&map[r.lamp])workstation+=bottom(map[r.lamp],1000,548,r.lamp==='l1'?75:60);
-   if(r.deskdecor==='j1')workstation+=bottom('books-tea',773,635,91);
+   if(r.deskdecor==='j1')workstation+=bottom('books-tea',778,600,78);
    o+=flip(742,deskW,workstation);
    const chair=map[r.chair]||'chair-wood',chairW=chair==='chair-green'?167:chair==='chair-pink'?153:147;
    o+=flip(687,chairW,bottom(chair,687,855,chairW));
