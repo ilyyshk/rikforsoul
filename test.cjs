@@ -61,3 +61,14 @@ migrated.click({tab:'room'});migrated.click({category:'hat'});assert.doesNotMatc
 migrated.click({tab:'home'});migrated.click({action:'daily-gift'});assert.equal(s().coins,700);assert.equal(s().room.hat,'h0');assert.ok(!s().owned.includes('h2')&&!s().owned.includes('h3'));assert.equal(s().room.bed,previousState.room.bed);assert.match(setup().nodes['#screen'].innerHTML,/700/,'refund cannot repeat');
 store.set('rik-v1-browser',savedBeforeMigration);
 console.log('OK: retired accessories, one-time refunds, unchanged room inventory');
+
+const startCoins=s().coins;
+for(const [i,id] of ['16','17','19','20','21'].entries()){
+ const game=setup();game.click({tab:'games'});game.click({ege:id});
+ const event={source:game.nodes['#ege-frame'].contentWindow,origin:'https://example.test',data:{type:'rik-ege-complete',id}};
+ game.message(event);game.message(event);
+ assert.equal(s().coins,startCoins+(i+1)*100);
+ assert.ok(s().punctuationRewards.includes(id));
+}
+const revisit=setup();revisit.click({ege:'16'});revisit.message({source:revisit.nodes['#ege-frame'].contentWindow,origin:'https://example.test',data:{type:'rik-ege-complete',id:'16'}});
+assert.equal(s().coins,startCoins+500);console.log('OK: five independent punctuation rewards persisted');
