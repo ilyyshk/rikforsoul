@@ -370,7 +370,7 @@ window.RIK_CONTENT = {
     "audio": "p-nutrition"
   }
 ],
-  games: [
+  games: [{"id":"16","title":"Лунная тропа","topic":"Однородные члены и ССП","symbol":"☾","theme":"night","file":"16-punctuation.html"},{"id":"17","title":"Архив заклинаний","topic":"Обособленные члены","symbol":"✧","theme":"forest","file":"17-punctuation.html"},{"id":"19","title":"Дело о пропавшей запятой","topic":"Подчинительная связь","symbol":"⌕","theme":"hero","file":"19-punctuation.html"},{"id":"20","title":"Орбита связи","topic":"Стык союзов и разные виды связи","symbol":"✦","theme":"night","file":"20-punctuation.html"},{"id":"21","title":"Арена пунктуации","topic":"Пунктуационный анализ","symbol":"➶","theme":"music","file":"21-punctuation.html"},
   {
     "id": "10",
     "file": "10-marvel.html",
